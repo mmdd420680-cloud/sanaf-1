@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --scrollbar-size: 8px;
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: rgba(100, 116, 139, 0.3);
+    --scrollbar-thumb-hover: rgba(22, 163, 74, 0.55);
+    --scrollbar-thumb-active: rgba(21, 128, 61, 0.72);
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  /* Cross-browser slim scrollbar design across light surfaces & scrollable containers */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background-color: var(--scrollbar-thumb-active);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@keyframes toast-countdown-rtl {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.toast-progress-rtl {
+  transform-origin: left center;
+  animation-name: toast-countdown-rtl;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.page-slideshow-frame {
+  height: var(--sh-h-mobile, 260px);
+}
+
+@media (min-width: 640px) {
+  .page-slideshow-frame {
+    height: var(--sh-h-tablet, 340px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-slideshow-frame {
+    height: var(--sh-h-desktop, 460px);
+  }
+}
+
+@keyframes slideshow-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes slideshow-zoom-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideshow-zoom-out {
+  0% {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideshow-slide-in {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(24px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-slideshow-ken-burns {
+  animation: slideshow-ken-burns 8s ease-out forwards;
+}
+
+.animate-slideshow-zoom-in {
+  animation: slideshow-zoom-in var(--sh-dur, 600ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slideshow-zoom-out {
+  animation: slideshow-zoom-out var(--sh-dur, 600ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slideshow-slide-in {
+  animation: slideshow-slide-in var(--sh-dur, 600ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Dark-surface slim scrollbar for Admin Sidebar */
+.admin-sidebar-scroll {
+  --scrollbar-size: 6px;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.28);
+  --scrollbar-thumb-hover: rgba(34, 197, 94, 0.6);
+  --scrollbar-thumb-active: rgba(34, 197, 94, 0.78);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-thumb {
+  border-width: 1.5px;
+}
+
+/* Horizontal table/grid touch scroller */
+.table-scroll {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+/* Dark-surface variant for dark drawers and overlays */
+.dark-scroll {
+  --scrollbar-size: 6px;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(203, 213, 225, 0.26);
+  --scrollbar-thumb-hover: rgba(34, 197, 94, 0.58);
+  --scrollbar-thumb-active: rgba(34, 197, 94, 0.78);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Mega Menu subtle internal scrollbar */
+.mega-menu-scroll {
+  --scrollbar-size: 6px;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.42);
+  --scrollbar-thumb-hover: rgba(22, 163, 74, 0.55);
+  --scrollbar-thumb-active: rgba(21, 128, 61, 0.72);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.mega-menu-scroll::-webkit-scrollbar-thumb {
+  border-width: 1.5px;
+}
+
+@keyframes mega-menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mega-menu-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mega-menu-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.mega-menu-anim-fade {
+  animation: mega-menu-fade var(--mm-dur, 180ms) ease-out forwards;
+}
+
+.mega-menu-anim-slide_down {
+  animation: mega-menu-slide-down var(--mm-dur, 180ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mega-menu-anim-scale {
+  animation: mega-menu-scale var(--mm-dur, 180ms) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes search-cursor-blink {
+  0%, 60% {
+    opacity: 1;
+  }
+  61%, 100% {
+    opacity: 0;
+  }
+}
+
+.search-placeholder-cursor {
+  animation-name: search-cursor-blink;
+  animation-duration: var(--search-cursor-blink, 530ms);
+  animation-iteration-count: infinite;
+  animation-timing-function: step-end;
+}
+
+@keyframes search-fade-cycle {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-placeholder-fade {
+  animation: search-fade-cycle 240ms ease-out forwards;
+}
+
+.search-dropdown-panel {
+  max-height: min(var(--search-dropdown-max-h, 420px), 70vh);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@keyframes cart-icon-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.18);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-cart-icon-bump {
+  animation: cart-icon-bump 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+

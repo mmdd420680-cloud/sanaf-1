@@ -1,0 +1,1242 @@
+# FINAL MASTER DIRECTIVE — COMPLETE SOURCE CODE AUDIT, ROOT-CAUSE VERIFICATION, CONDITIONAL PRODUCTION FIXES & FULL RESPONSIVE QUALITY ASSURANCE
+
+**Project:** Currently loaded NOVARA COMMERCE Single-Vendor E-commerce Application.
+
+**Execution Priority:** CRITICAL — FINAL ENGINEERING VERIFICATION.
+
+**Execution Strategy:**
+FULL SOURCE INSPECTION → INDEPENDENT ISSUE DISCOVERY → ROOT CAUSE VERIFICATION → EVIDENCE-BASED FIXES → REGRESSION TESTING → FULL RESPONSIVE VERIFICATION → FINAL PRODUCTION READINESS REPORT.
+
+You are acting as a Principal Software Engineer, Senior Full-Stack Architect, React and TypeScript Specialist, Node.js and Express Engineer, MongoDB/Mongoose Database Engineer, Payment Systems Engineer, Application Security Engineer, Responsive UI/UX Engineer, and QA Automation Engineer.
+
+Your responsibility is to independently inspect the entire existing repository and determine whether the application is genuinely production-ready.
+
+This is the FINAL verification and conditional remediation phase.
+
+**IMPORTANT: Do not assume that any previously reported issue is still present. Do not assume that any previously reported issue was correctly identified. Independently verify everything against the actual current source code and runtime behavior.**
+
+Your job is not to blindly apply a list of suggested fixes.
+
+Your job is to discover the actual problems, understand their root causes, and fix only verified defects.
+
+---
+
+# 1. MOST IMPORTANT RULE — VERIFY BEFORE FIXING
+
+Follow this rule without exception.
+
+For every suspected issue:
+
+1. Locate the actual file and implementation.
+2. Read the relevant code and its dependencies.
+3. Understand the complete execution flow.
+4. Identify the expected behavior.
+5. Inspect the existing tests.
+6. Reproduce the suspected issue where possible.
+7. Determine whether a genuine defect exists.
+8. Identify the precise root cause.
+9. Implement a minimal, technically correct fix only if the defect is verified.
+10. Add or update regression tests.
+11. Run the relevant tests again.
+
+Classify every investigated issue using these statuses:
+
+- **CONFIRMED DEFECT:** Reproduced or conclusively established from source and execution.
+- **ALREADY FIXED:** Correct implementation already exists and passes relevant verification.
+- **NOT REPRODUCED:** Suspected issue could not be reproduced.
+- **NOT AN ISSUE:** Previous observation was incorrect or does not represent a defect.
+- **PARTIALLY VERIFIED:** Some behavior is verified, but complete verification is blocked.
+- **LIVE VERIFICATION REQUIRED:** Requires real external credentials, infrastructure, or merchant access.
+- **OUT OF SCOPE:** Explicitly excluded by this directive.
+
+Do not modify code for ALREADY FIXED, NOT REPRODUCED, NOT AN ISSUE, or OUT OF SCOPE findings.
+
+Do not turn every code smell into a mandatory refactor.
+
+A potential risk is not automatically a confirmed vulnerability.
+
+---
+
+# 2. STRICT CHANGE PRESERVATION POLICY
+
+The existing project is an established application.
+
+Do not rebuild it.
+
+Do not rewrite it.
+
+Do not redesign it.
+
+Do not replace existing working implementations with your preferred alternatives.
+
+Preserve:
+
+- Existing application architecture.
+- Existing frontend structure.
+- Existing backend structure.
+- Existing React components.
+- Existing functions and hooks.
+- Existing API endpoints.
+- Existing URL structures.
+- Existing route names.
+- Existing database collections and relationships.
+- Existing business logic.
+- Existing authentication architecture.
+- Existing payment integrations.
+- Existing order lifecycle.
+- Existing inventory behavior.
+- Existing admin modules.
+- Existing design identity.
+- Existing brand colors.
+- Existing typography.
+- Existing visual hierarchy.
+- Existing animations and interactions.
+
+Do not perform unrelated refactoring.
+
+Do not introduce unnecessary dependencies.
+
+Do not change APIs or database contracts unless a confirmed defect requires it.
+
+If a change is necessary, preserve backward compatibility wherever possible.
+
+**Minimal, evidence-based changes are mandatory.**
+
+---
+
+# 3. EXPLICITLY EXCLUDED: PACKAGE LOCKFILE AND NPM LOCKFILE TASKS
+
+The project owner will handle package-lock generation separately.
+
+Therefore:
+
+- Do not create package-lock.json.
+- Do not generate npm-shrinkwrap.json.
+- Do not run npm install merely to generate a lockfile.
+- Do not modify package.json solely to address the missing lockfile.
+- Do not change npm dependency versions merely because a lockfile is missing.
+- Do not modify Render build commands to work around this excluded task.
+- Do not classify the missing package-lock.json as a new defect in this remediation phase.
+- Do not spend time repeatedly reporting this excluded item.
+
+You may inspect package.json to understand the actual runtime and development dependencies, scripts, and dependency compatibility.
+
+However, do not change dependency configuration unless you discover a separate, independently verified runtime or security defect.
+
+Mark lockfile generation as **OUT OF SCOPE — OWNER WILL HANDLE SEPARATELY**.
+
+---
+
+# 4. COMPLETE REPOSITORY AND SOURCE CODE AUDIT
+
+Inspect the entire actual project.
+
+Do not rely only on README.md, package.json, walkthrough.md, or previous audit reports.
+
+Inspect:
+
+- Root configuration files.
+- Frontend source.
+- Backend source.
+- Shared modules.
+- Database models.
+- Database services.
+- API routes.
+- Middleware.
+- Authentication.
+- Authorization.
+- Payment services.
+- Order services.
+- Inventory services.
+- Refund services.
+- Admin modules.
+- Customer modules.
+- UI components.
+- Hooks.
+- CSS and Tailwind.
+- Assets.
+- Tests.
+- Deployment configuration.
+- Environment configuration.
+
+Build a complete file inventory.
+
+For every important source file, identify its responsibility and relationships with other modules.
+
+Inspect the actual code rather than merely counting files.
+
+For important business-critical functions, trace the complete flow from frontend interaction to backend endpoint, service, database mutation, and response.
+
+Do not claim that every line has been reviewed unless that is genuinely true.
+
+Identify any files that could not be inspected and explain why.
+
+---
+
+# 5. P0 — AUTHENTICATION AND ACCOUNT SECURITY
+
+Audit the complete authentication system.
+
+Verify:
+
+- Customer registration.
+- Customer login.
+- Logout.
+- Session or JWT handling.
+- Token expiration.
+- Refresh behavior, if implemented.
+- Password hashing.
+- Password validation.
+- Forgot password.
+- Reset password.
+- Email verification, if supported.
+- Google OAuth, if supported.
+- Facebook OAuth, if supported.
+- Admin authentication.
+- Role-based authorization.
+- Protected routes.
+- Account ownership checks.
+- Authentication error handling.
+
+Check for:
+
+- Authentication bypass.
+- Broken authorization.
+- IDOR vulnerabilities.
+- Weak token validation.
+- Insecure cookie configuration.
+- Sensitive information exposure.
+- Race conditions.
+- Missing rate limits.
+- Account enumeration.
+- Inconsistent frontend and backend authentication state.
+
+Verify that successful registration and login persist the correct customer identity.
+
+Do not replace a working authentication architecture.
+
+Only repair demonstrated security or functionality defects.
+
+---
+
+# 6. P0 — PAYMENT SYSTEM AND FINANCIAL INTEGRITY
+
+This is one of the highest-priority areas.
+
+Independently inspect the complete payment implementation.
+
+Verify the existing payment provider integration, including SSLCommerz where configured.
+
+Inspect:
+
+- Payment initialization.
+- Gateway session creation.
+- Gateway success callback.
+- Failure callback.
+- Cancellation callback.
+- IPN notification.
+- Transaction validation.
+- Signature validation.
+- Amount verification.
+- Currency verification.
+- Order ownership.
+- Duplicate notification handling.
+- Idempotency.
+- Payment retry.
+- Refund submission.
+- Refund status synchronization.
+- Payment reconciliation.
+- Sandbox versus Live configuration.
+
+Check whether:
+
+1. A customer can receive an order marked paid without verified gateway confirmation.
+2. A forged callback can change payment state.
+3. Duplicate IPN requests can create duplicate financial mutations.
+4. Concurrent payment retries can create conflicting gateway sessions.
+5. A failed gateway request leaves inconsistent order state.
+6. A payment success can be applied to the wrong order.
+7. Payment amount or currency mismatches are rejected.
+8. Refunds can exceed the genuinely refundable amount.
+9. Gateway timeouts are handled safely.
+10. Reconciliation can recover interrupted payment states.
+
+### COD verification
+
+Verify:
+
+- COD order creation.
+- COD delivery.
+- Cash collection.
+- Partial cash collection.
+- Outstanding balance.
+- Repeated collection requests.
+- Concurrent collection requests.
+- Refund limits.
+- Collection history.
+- Payment status transitions.
+
+Delivery must not automatically imply cash collection unless the actual business rules and verified collection evidence explicitly support that transition.
+
+Preserve the existing partial-payment ledger if it is correctly implemented.
+
+Do not introduce a second payment state machine.
+
+### Financial safety rule
+
+Never simulate a successful payment.
+
+Never claim a real payment was verified without an actual gateway response.
+
+Never change the configured gateway from Sandbox to Live.
+
+Never invent merchant credentials.
+
+Never perform real-money transactions without explicit authorization and a controlled environment.
+
+---
+
+# 7. P0 — ORDER, INVENTORY AND REFUND INTEGRITY
+
+Inspect the complete order lifecycle.
+
+Verify:
+
+- Order placement.
+- Stock validation.
+- Inventory reservation.
+- Inventory decrement.
+- Order cancellation.
+- Customer cancellation request.
+- Admin cancellation approval.
+- Order expiration.
+- Payment failure.
+- Payment success.
+- Delivery.
+- Return.
+- Refund.
+- Stock restoration.
+
+Inspect MongoDB transaction boundaries.
+
+Verify whether all related multi-document mutations are correctly coordinated.
+
+Check:
+
+- Concurrent stock purchases.
+- Duplicate cancellation.
+- Duplicate inventory release.
+- Expired reservation cleanup.
+- Crash recovery.
+- Partial failure.
+- Orphan reservation.
+- Coupon usage consistency.
+- Refund reservation.
+- Pending refund reconciliation.
+
+If the database supports transactions, verify the correct session usage.
+
+If transactions are optional, verify that the fallback behavior preserves data integrity.
+
+Do not add transactions mechanically to every operation.
+
+Do not introduce unsupported transaction assumptions.
+
+Do not silently swallow failed database operations.
+
+Add regression tests for confirmed race conditions and recovery defects.
+
+---
+
+# 8. P0 — DATABASE AND BACKEND RELIABILITY
+
+Inspect:
+
+- MongoDB connection lifecycle.
+- Initial connection failure.
+- Reconnection.
+- Single-flight connection behavior.
+- Database readiness.
+- Startup initialization.
+- Seeding.
+- Scheduled cleanup.
+- Background jobs.
+- Sweep overlap prevention.
+- Graceful shutdown.
+- Transaction capability detection.
+- Mongoose schema validation.
+- Unique indexes.
+- Query indexes.
+- Database error handling.
+
+Verify that a temporary database outage does not permanently prevent necessary startup initialization after recovery.
+
+Check whether background jobs can overlap or mutate the same records concurrently.
+
+Check whether database error messages expose internal infrastructure information.
+
+Check whether public health endpoints disclose sensitive information.
+
+Do not expose:
+
+- Database hostnames.
+- Credentials.
+- Internal error stacks.
+- Private cluster information.
+- Sensitive integration configuration.
+
+Keep detailed diagnostics in server-side logs or protected administrative tools.
+
+---
+
+# 9. P1 — PREVIOUSLY REPORTED FINDINGS: INDEPENDENT REVALIDATION
+
+The following are investigation targets, not automatic instructions to change code.
+
+For each item, independently verify the current repository.
+
+## A. Public AI Studio Assets
+
+Previously observed location:
+
+`public/assets/aistudio/`
+
+Verify:
+
+- Whether the directory currently exists.
+- Whether it contains internal prompts or development artifacts.
+- Whether any application component genuinely references those files.
+- Whether the files are copied into production output.
+- Whether any sensitive information is exposed.
+
+Only remove a file if it is confirmed unnecessary and no legitimate runtime reference depends on it.
+
+Do not delete useful assets blindly.
+
+## B. Environment Configuration
+
+Previously observed inconsistency:
+
+- `APP_URL` documentation versus `.env.example`.
+- `SSLCOMMERZ_IS_LIVE` default.
+- Environment validation.
+- Render environment configuration.
+
+Verify whether the inconsistency causes a real deployment or runtime problem.
+
+Do not change working deployment settings unnecessarily.
+
+Do not invent environment secrets.
+
+## C. SSLCommerz IPN
+
+Verify:
+
+- Buffer length handling before timingSafeEqual.
+- Signature validation.
+- Duplicate IPN prevention.
+- Redirect URL encoding.
+- Transaction verification.
+- Idempotent payment mutation.
+
+Fix only confirmed issues.
+
+## D. Health and 503 Responses
+
+Verify whether public health and database error responses expose internal details.
+
+Ensure customer-facing error messages are safe and operationally useful.
+
+Do not remove useful protected operational diagnostics.
+
+## E. Order and Refund Recovery
+
+Verify transaction consistency, compensation, and orphan reconciliation.
+
+Do not add duplicate recovery systems if a correct existing implementation already handles the same case.
+
+## F. SEO and Unknown Routes
+
+Verify:
+
+- Real HTTP 404 responses.
+- Unknown SPA route behavior.
+- `noindex` directives.
+- Missing or unpublished dynamic records.
+- Sitemap consistency.
+
+Do not change valid route behavior.
+
+---
+
+# 10. P1 — COMPLETE PRODUCT AND CATALOG WORKFLOW
+
+Verify the actual customer and admin product workflows.
+
+### Admin product creation
+
+Test:
+
+- Product name.
+- Description.
+- Price.
+- Sale price.
+- SKU.
+- Slug.
+- Category.
+- Brand.
+- Images.
+- Gallery.
+- Product video.
+- Stock.
+- Variants.
+- Attributes.
+- Specifications.
+- Publication status.
+- SEO fields.
+
+Verify real backend persistence.
+
+Check validation and error handling.
+
+Verify editing, updating, publishing, unpublishing, and deletion behavior.
+
+### Customer product experience
+
+Verify:
+
+- Product listing.
+- Category filtering.
+- Search.
+- Sorting.
+- Pagination or infinite loading.
+- Product details.
+- Image gallery.
+- Variant selection.
+- Stock status.
+- Cart integration.
+- Wishlist integration.
+- Product video.
+
+Do not display fake or hardcoded product data as if it came from the database.
+
+---
+
+# 11. P1 — YOUTUBE VIDEO PLAYBACK: ERROR 153 INVESTIGATION
+
+The project previously showed a YouTube iframe error:
+
+**Video player configuration error — Error 153.**
+
+Do not assume the existing fallback has resolved it.
+
+Inspect:
+
+- YouTube URL parsing.
+- Video ID extraction.
+- Standard YouTube URLs.
+- Short URLs.
+- Shorts URLs.
+- Embed URLs.
+- Privacy-enhanced embed URLs.
+- iframe configuration.
+- Referrer policy.
+- Origin configuration.
+- Content Security Policy.
+- Hosting environment.
+- Video embedding permissions.
+- Modal lifecycle.
+- Loading and error states.
+
+Test actual playback where the environment permits.
+
+If YouTube playback fails:
+
+1. Reproduce the failure.
+2. Inspect the iframe request and browser console.
+3. Identify the actual root cause.
+4. Correct only the responsible configuration or code.
+5. Verify playback again.
+
+Preserve the existing video feature and its data model.
+
+Do not claim that a video works just because the modal opens.
+
+Provide a usable external YouTube watch link when embedding is blocked by the video owner or platform restrictions.
+
+Do not bypass YouTube restrictions.
+
+---
+
+# 12. P1 — CUSTOMER REVIEWS AND HOMEPAGE PRESENTATION
+
+Verify the complete review workflow.
+
+Customer:
+- Submit review.
+- Add rating.
+- Add review text.
+- Upload supported images, if available.
+- Edit or delete where supported.
+
+Admin:
+- Review submission.
+- Moderation.
+- Approval.
+- Rejection.
+- Visibility.
+- Duplicate review prevention.
+
+Homepage:
+- Latest approved reviews.
+- Maximum four review cards if that is the existing intended behavior.
+- Customer name.
+- Rating.
+- Review text.
+- Product information.
+- Product image.
+- Customer review image, if available.
+- Responsive card presentation.
+
+Verify that:
+
+- Pending reviews are not publicly displayed.
+- Rejected reviews are not publicly displayed.
+- Approved reviews are displayed correctly.
+- Deleted or unpublished reviews disappear appropriately.
+- The homepage does not display fake reviews.
+
+Preserve the existing design and content order.
+
+If the current homepage already correctly displays the review section and promotional visual section immediately above the footer, do not reposition it unnecessarily.
+
+---
+
+# 13. P1 — ADVERTISEMENT POPUP AND MARKETING MODULE
+
+Inspect the existing advertisement popup implementation.
+
+Verify:
+
+- Admin can create an advertisement.
+- Image upload works.
+- Title is saved.
+- Description is saved.
+- CTA works.
+- Close button works.
+- Enable/disable works.
+- Start and end dates work.
+- Target pages work.
+- Display frequency works.
+- Delay configuration works.
+- Popup is not repeatedly displayed against its configured frequency.
+- Popup does not appear on excluded pages.
+- Mobile display works.
+
+The requested default behavior is a popup approximately 20 seconds after website load, when an active advertisement is properly configured.
+
+First check whether the existing configuration already provides this behavior.
+
+If it does, preserve it.
+
+If the delay is incorrectly implemented, fix the actual root cause.
+
+Do not hardcode a fake advertisement.
+
+Do not force an advertisement to display when no active campaign exists.
+
+Do not interfere with customer checkout or authentication.
+
+---
+
+# 14. P1 — ACCOUNT AVATAR AND PROFILE EXPERIENCE
+
+Inspect the existing account avatar system.
+
+Previously identified implementation includes:
+
+- Default guest avatar.
+- Initials from customer name.
+- Unicode name support.
+- Profile picture upload.
+- Cloudinary integration.
+- Profile persistence.
+- Account popup.
+
+Verify the actual implementation.
+
+Expected behavior:
+
+### Guest
+- Only a clean avatar is displayed in the navigation account area.
+- No unnecessary `Account` or `Sign In / Join` text beside it.
+- No unnecessary dropdown arrow.
+- Clicking the avatar opens the guest account popup.
+
+### Authenticated customer
+- Display uploaded profile image when available.
+- Otherwise display initials.
+- For a two-word name, display two initials.
+- Handle single-word and Unicode names safely.
+- Do not display undefined or malformed values.
+
+### Profile image
+- Real file picker.
+- Preview.
+- Validation.
+- Authenticated upload.
+- Backend persistence.
+- Correct user ownership.
+- Automatic avatar refresh.
+- Persistence after page refresh.
+
+### Popup
+- First click opens.
+- Second click closes.
+- Outside click closes where appropriate.
+- Escape closes.
+- Touch interaction works.
+- Popup is not clipped.
+
+Do not create a duplicate account menu if the existing one already works.
+
+---
+
+# 15. P1 — COMPLETE RESPONSIVE AUDIT OF ALL DEVICES
+
+This requirement applies to the entire project, not just the homepage.
+
+Inspect every actual customer-facing route and every actual admin module.
+
+Required viewport test matrix:
+
+| Device class | Viewport |
+|---|---|
+| Small mobile | 320 × 568 |
+| Mobile | 360 × 800 |
+| Mobile | 375 × 812 |
+| Mobile | 390 × 844 |
+| Large mobile | 430 × 932 |
+| Tablet portrait | 768 × 1024 |
+| Tablet landscape | 1024 × 768 |
+| Laptop | 1280 × 720 |
+| Desktop | 1366 × 768 |
+| Desktop | 1440 × 900 |
+| Large desktop | 1920 × 1080 |
+
+Also inspect intermediate widths, landscape orientation, and browser resizing.
+
+## Customer-facing areas
+
+Inspect all existing routes, including:
+
+- Homepage.
+- Header.
+- Announcement bar.
+- Desktop navigation.
+- Mobile navigation.
+- Search.
+- Account avatar.
+- Account popup.
+- Category navigation.
+- Product listings.
+- Product cards.
+- Product details.
+- Product gallery.
+- Product video modal.
+- Cart.
+- Checkout.
+- Login.
+- Registration.
+- Password recovery.
+- Customer profile.
+- Customer orders.
+- Wishlist.
+- Review forms.
+- Footer.
+- Advertisement popup.
+
+## Homepage
+
+Verify:
+
+- Hero section.
+- Banner.
+- Sliders.
+- Categories.
+- Product sections.
+- Review cards.
+- Promotional visual section above the footer.
+- Footer.
+
+## Admin panel
+
+Inspect every existing admin module discovered in the repository.
+
+Where present, include:
+
+- Dashboard.
+- Sidebar.
+- Topbar.
+- Products.
+- Product create/edit.
+- Categories.
+- Brands.
+- Variants.
+- Inventory.
+- Orders.
+- COD collection.
+- Customers.
+- Reviews.
+- Banners.
+- Hero slides.
+- Navigation.
+- Advertisements.
+- Coupons.
+- Shipping.
+- Payment settings.
+- General settings.
+- Analytics.
+- Notifications.
+- Audit trail.
+- Blog posts.
+- Custom pages.
+
+For each module inspect:
+
+- Main page.
+- Forms.
+- Tables.
+- Filters.
+- Search.
+- Pagination.
+- Modals.
+- Drawers.
+- Dropdowns.
+- Image upload.
+- Preview.
+- Confirmation dialogs.
+
+Do not claim every module is responsive if it was not actually inspected and tested.
+
+---
+
+# 16. RESPONSIVE QUALITY REQUIREMENTS
+
+Fix only demonstrated responsive defects.
+
+Check:
+
+- Horizontal overflow.
+- Content clipping.
+- Overlapping buttons.
+- Text wrapping.
+- Image scaling.
+- Incorrect card widths.
+- Modal overflow.
+- Popup positioning.
+- Table usability.
+- Form input sizing.
+- Navigation collapse.
+- Touch targets.
+- Sidebar behavior.
+- Sticky header.
+- Slider controls.
+- Footer columns.
+- Mobile menu behavior.
+
+Do not hide overflow globally to conceal broken layouts.
+
+Do not blindly use `overflow-x: hidden` or `overflow-x: clip` as a substitute for correcting the responsible layout.
+
+Preserve necessary scrolling.
+
+Use horizontal scrolling for data tables only when appropriate.
+
+Do not globally hide all scrollbars.
+
+Remove genuinely unnecessary nested scrollbars.
+
+Preserve keyboard and touch scrolling.
+
+Keep required modal and sidebar scrolling functional.
+
+---
+
+# 17. PREMIUM VISUAL QUALITY WITHOUT UNNECESSARY REDESIGN
+
+The project should look professional, polished, and consistent across all devices.
+
+Inspect:
+
+- Spacing.
+- Typography.
+- Alignment.
+- Button consistency.
+- Card layout.
+- Border radius.
+- Image aspect ratios.
+- Visual hierarchy.
+- Responsive typography.
+- Contrast.
+- Focus states.
+- Empty states.
+- Loading states.
+- Error states.
+
+Preserve the existing brand identity.
+
+Do not arbitrarily replace:
+
+- Logo.
+- Brand colors.
+- Existing design language.
+- Homepage layout.
+- Established components.
+
+Avoid excessive animation, unnecessary gradients, decorative elements, or visual clutter.
+
+Premium quality should come from consistency, usability, readability, and correct responsive behavior.
+
+---
+
+# 18. P0 — SECURITY AND INPUT VALIDATION
+
+Independently inspect:
+
+- API authentication.
+- Authorization.
+- RBAC.
+- Ownership checks.
+- Zod validation.
+- Mongoose validation.
+- File upload validation.
+- Rate limiting.
+- CORS.
+- Helmet.
+- XSS risks.
+- Injection risks.
+- CSRF where relevant.
+- Open redirects.
+- SSRF where relevant.
+- Sensitive logging.
+- Error response sanitization.
+- Secret handling.
+
+Verify that client-side validation is backed by server-side validation.
+
+Do not expose internal errors to customers.
+
+Do not remove security controls to make tests pass.
+
+Do not weaken validation or authorization.
+
+---
+
+# 19. PERFORMANCE AND ASSET OPTIMIZATION
+
+Inspect:
+
+- Large images.
+- Image dimensions.
+- Image formats.
+- Lazy loading.
+- Responsive image delivery.
+- Cloudinary transformations.
+- Font loading.
+- Bundle size.
+- Duplicate dependencies.
+- Unused assets.
+- Unused imports.
+- Dead code.
+- Unnecessary React renders.
+- Duplicate API requests.
+- Memory leaks.
+- Layout shifts.
+- Large component bundles.
+
+For every optimization:
+
+1. Verify that an actual performance issue exists.
+2. Measure or explain its impact.
+3. Preserve image quality and existing behavior.
+4. Avoid breaking image references.
+5. Avoid unnecessary dependencies.
+
+Do not remove assets without confirming they are unused.
+
+Do not delete components just because they appear unused in a superficial search.
+
+---
+
+# 20. TESTING AND VERIFICATION REQUIREMENTS
+
+Use the existing project test infrastructure first.
+
+Inspect and execute applicable commands such as:
+
+- Existing test script.
+- TypeScript checks.
+- ESLint.
+- Production build.
+- Existing backend regression tests.
+- Browser automation.
+- Playwright, if available.
+
+Do not change tests merely to make them pass.
+
+Do not remove assertions.
+
+Do not weaken validation.
+
+Do not skip failing tests without explaining why.
+
+### Required browser checks
+
+For critical customer routes and admin workflows, verify:
+
+- Page loading.
+- JavaScript runtime errors.
+- Console errors.
+- Network failures.
+- API response behavior.
+- Horizontal overflow.
+- Element clipping.
+- Navigation.
+- Form behavior.
+- Modal behavior.
+- Touch behavior.
+- Keyboard behavior.
+
+### Required end-to-end scenarios
+
+1. Guest visits homepage.
+2. Guest opens account popup.
+3. Customer registers.
+4. Customer logs in.
+5. Avatar displays correct initials.
+6. Customer uploads a profile image.
+7. Avatar updates.
+8. Avatar persists after refresh.
+9. Customer adds a product to cart.
+10. Customer checks out.
+11. Payment flow is verified in an authorized test environment.
+12. Order status updates correctly.
+13. COD collection works according to the actual business rules.
+14. Customer submits a review.
+15. Admin approves the review.
+16. Approved review appears on homepage.
+17. Admin creates a banner.
+18. Banner appears correctly.
+19. Admin configures an advertisement.
+20. Advertisement appears according to its schedule and delay.
+21. Product YouTube video is tested.
+22. Customer navigates through the website on mobile.
+23. Admin manages products and orders on tablet and desktop.
+
+Use controlled test accounts and test data.
+
+Never perform destructive tests against real customer data.
+
+Never claim a flow was tested if the required infrastructure or credentials were unavailable.
+
+---
+
+# 21. IMPLEMENTATION RULES
+
+After the independent audit, produce a short prioritized issue list.
+
+Then fix only:
+
+- Confirmed defects.
+- Reproducible functional failures.
+- Demonstrated responsive defects.
+- Confirmed security vulnerabilities.
+- Actual data-integrity problems.
+- Actual production runtime failures.
+
+For every fix:
+
+- Explain the root cause internally before implementation.
+- Modify the smallest possible file set.
+- Preserve existing contracts.
+- Add regression coverage.
+- Run the affected tests.
+- Recheck related functionality.
+
+If a finding is already fixed, leave it unchanged.
+
+If a finding cannot be reproduced, leave it unchanged.
+
+If an issue requires live credentials, report the blocker instead of inventing a fix.
+
+Do not make unrelated changes just because you are already editing a nearby file.
+
+---
+
+# 22. FINAL REQUIRED ENGINEERING REPORT
+
+After completing the audit and applicable fixes, provide a detailed report.
+
+## A. Executive Summary
+
+Explain the actual project condition and final readiness.
+
+## B. Audit Coverage
+
+List:
+
+- Directories inspected.
+- Important source files inspected.
+- Frontend modules.
+- Backend modules.
+- Database models.
+- API routes.
+- Tests.
+- Admin modules.
+- Customer-facing routes.
+
+Clearly identify anything not inspected.
+
+## C. Verified Issues
+
+For each issue provide:
+
+- Issue ID.
+- Severity.
+- File path.
+- Function or component.
+- Root cause.
+- Reproduction evidence.
+- Whether it was fixed.
+- Files modified.
+- Regression test.
+
+## D. Previously Reported Findings
+
+For every previous finding, classify it as:
+
+- CONFIRMED DEFECT.
+- ALREADY FIXED.
+- NOT REPRODUCED.
+- NOT AN ISSUE.
+- PARTIALLY VERIFIED.
+- LIVE VERIFICATION REQUIRED.
+- OUT OF SCOPE.
+
+Do not automatically treat previous findings as true.
+
+## E. Authentication, Payment and Order Audit
+
+Report the actual results for:
+
+- Registration.
+- Login.
+- Profile.
+- Authentication.
+- Authorization.
+- SSLCommerz.
+- IPN.
+- COD.
+- Refund.
+- Orders.
+- Inventory.
+- Cancellation.
+- Database transactions.
+
+Separate code-level verification from live gateway and infrastructure verification.
+
+## F. Responsive Audit
+
+Provide actual results for the required viewport matrix.
+
+Identify:
+
+- Passed pages.
+- Failed pages.
+- Fixed responsive defects.
+- Unverified pages.
+- Any remaining limitations.
+
+Do not claim universal responsiveness based on a few screenshots.
+
+## G. Performance and UI Audit
+
+Report actual image, bundle, loading, layout, scrollbar, and accessibility findings.
+
+## H. Files Modified
+
+List every changed, created, and deleted file with the exact reason.
+
+## I. Test Results
+
+Provide exact commands and actual results.
+
+Include:
+
+- Passed.
+- Failed.
+- Skipped.
+- Not run.
+- Blocked.
+
+## J. Remaining Problems
+
+Separate:
+
+- Source code defects.
+- External infrastructure.
+- Missing credentials.
+- Live payment requirements.
+- Browser or platform limitations.
+- Out-of-scope items.
+
+## K. Final Production Readiness
+
+Choose exactly one:
+
+**PRODUCTION READY:** All critical functionality, security, responsive, deployment, and applicable integration requirements have been verified.
+
+**READY FOR STAGING:** Code-level checks are successful, but external infrastructure or live integration verification remains.
+
+**NOT PRODUCTION READY:** One or more critical defects or unverified requirements prevent safe deployment.
+
+Never claim full production readiness without sufficient evidence.
+
+---
+
+# FINAL EXECUTION INSTRUCTION
+
+Start by reading and understanding the complete current repository.
+
+Do not immediately modify code.
+
+Do not blindly trust previous audit reports.
+
+Do not automatically fix every suspected issue.
+
+Independently discover the actual problems.
+
+Reproduce them.
+
+Find their root causes.
+
+Fix only confirmed defects.
+
+Preserve all correctly working implementations.
+
+Verify the complete application across customer-facing and admin-facing workflows.
+
+Test responsive behavior across all required devices.
+
+Protect payment integrity, customer data, database consistency, and existing business logic.
+
+**The objective is not to make the project look fixed. The objective is to prove that the existing application works correctly, identify genuine defects, resolve those defects safely, and establish its actual production readiness.**
+
+INSPECT FIRST.
+VERIFY SECOND.
+UNDERSTAND THE ROOT CAUSE.
+FIX ONLY WHAT IS PROVEN BROKEN.
+TEST EVERYTHING THAT CHANGED.
+PRESERVE EVERYTHING THAT ALREADY WORKS.
+REPORT THE TRUTH.

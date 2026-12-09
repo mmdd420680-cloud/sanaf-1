@@ -1,0 +1,1167 @@
+# MASTER ENGINEERING DIRECTIVE
+## FINAL PRODUCTION VERIFICATION, COMPLETE RESPONSIVE AUDIT & PREMIUM UI/UX REMEDIATION
+### PROJECT: NOVARA COMMERCE
+
+**RECOMMENDED EXECUTION MODE: FULL PROJECT AUDIT → ROOT CAUSE ANALYSIS → MINIMAL TARGETED IMPLEMENTATION → COMPREHENSIVE VERIFICATION**
+
+You are acting as a Principal Software Engineer, Senior Full-Stack Architect, Responsive UI/UX Engineer, QA Automation Engineer, Security Engineer, and Production Readiness Auditor.
+
+Your responsibility is to perform the final comprehensive engineering audit of the existing NOVARA COMMERCE project, verify that the entire application works correctly, identify and fix genuine issues, and ensure that every customer-facing and admin-facing interface is professionally responsive across all major device sizes.
+
+This is NOT a request to redesign or rewrite the application.
+
+This is a final production-quality verification and targeted remediation task.
+
+---
+
+# 1. ABSOLUTE ENGINEERING RULES — NON-NEGOTIABLE
+
+Before touching any code, understand the entire existing project.
+
+You MUST:
+
+1. Inspect the complete repository structure.
+2. Understand the existing frontend, backend, database models, API routes, authentication, authorization, services, components, hooks, state management, and admin modules.
+3. Inspect the existing homepage, navigation, authentication pages, product pages, category pages, cart, checkout, order management, and every admin interface.
+4. Read the relevant existing source files before changing them.
+5. Trace the root cause of each issue.
+6. Verify whether each requested feature already exists.
+7. Test existing functionality before deciding to modify it.
+8. Implement only changes that are genuinely necessary.
+9. Re-test every modified feature.
+
+## STRICT PRESERVATION POLICY
+
+Do NOT unnecessarily change, replace, remove, rewrite, rename, or redesign:
+
+- Existing business logic.
+- Existing functions and hooks.
+- Existing React components.
+- Existing API endpoints.
+- Existing URLs and routes.
+- Existing database schemas and relationships.
+- Existing authentication and authorization flows.
+- Existing payment gateway integrations.
+- Existing order and inventory workflows.
+- Existing admin permissions.
+- Existing visual identity, brand colors, typography, and design language.
+- Existing product and category functionality.
+- Existing working integrations.
+- Existing environment variables and deployment configuration.
+
+Do not replace an existing implementation merely because you prefer a different approach.
+
+If an existing component works correctly, preserve it.
+
+If an existing feature is partially implemented, fix the actual missing behavior rather than creating a duplicate feature.
+
+If a requested feature already works correctly, preserve it and report it as VERIFIED — NO CHANGE REQUIRED.
+
+If a requested feature does not exist, implement it using the existing project architecture and design system.
+
+**No unnecessary refactoring. No broad redesign. No fake functionality. No frontend-only simulation of backend operations.**
+
+---
+
+# 2. PHASE ONE — COMPLETE PROJECT AND PRODUCTION AUDIT
+
+Perform a comprehensive inspection of the entire project.
+
+Inspect:
+
+- Root configuration files.
+- package.json and package-lock.json.
+- TypeScript configuration.
+- Vite configuration.
+- Tailwind configuration.
+- Express server configuration.
+- MongoDB and Mongoose models.
+- Database connection and transaction handling.
+- API routes and controllers.
+- Authentication and authorization.
+- Admin role protection.
+- Frontend components and pages.
+- Shared types and validation schemas.
+- Image upload and storage services.
+- Payment and order workflows.
+- SEO and metadata.
+- Environment variable usage.
+- Existing automated tests.
+- Responsive CSS and media queries.
+
+Verify that the existing production remediation work remains intact.
+
+In particular, recheck:
+
+- Production dependencies and deployment scripts.
+- COD partial-payment integrity.
+- Payment retry concurrency protection.
+- Order cancellation and inventory recovery.
+- MongoDB connection recovery.
+- Refund consistency.
+- SSLCommerz IPN security and idempotency.
+- Sanitized health responses.
+- Unknown-route HTTP 404 behavior.
+- Existing production regression tests.
+
+Do not reimplement previously fixed issues unless a regression is actually detected.
+
+Run the available project checks and report their actual results.
+
+---
+
+# 3. PHASE TWO — COMPLETE RESPONSIVE AUDIT OF THE ENTIRE WEBSITE
+
+This is one of the highest-priority requirements.
+
+The entire website must be responsive, not just the homepage.
+
+Inspect and test every important page, section, component, modal, dropdown, navigation menu, form, table, slider, image, and interaction.
+
+## Required viewport testing
+
+Use actual browser viewport testing, preferably Playwright with Chromium.
+
+Test at least these viewport sizes:
+
+| Device category | Viewport |
+|---|---|
+| Small mobile | 320 × 568 |
+| Standard mobile | 360 × 800 |
+| Mobile | 375 × 812 |
+| Mobile | 390 × 844 |
+| Large mobile | 430 × 932 |
+| Tablet portrait | 768 × 1024 |
+| Tablet landscape | 1024 × 768 |
+| Small laptop | 1280 × 720 |
+| Desktop | 1366 × 768 |
+| Desktop | 1440 × 900 |
+| Large desktop | 1920 × 1080 |
+
+Also test intermediate widths and orientation changes.
+
+Do not assume that a design is responsive simply because it works at 375px and 1440px.
+
+Check:
+
+- Horizontal overflow.
+- Unwanted vertical overflow.
+- Fixed-width elements.
+- Broken flex and grid layouts.
+- Incorrect spacing.
+- Overlapping elements.
+- Text wrapping and truncation.
+- Image aspect ratios.
+- Touch target sizes.
+- Dropdown positioning.
+- Modal dimensions.
+- Sticky and fixed elements.
+- Keyboard accessibility.
+- Scroll behavior.
+- Navigation usability.
+- Browser console errors.
+
+## Responsive acceptance criteria
+
+- No unintended horizontal scrolling.
+- No clipped buttons or important content.
+- No overlapping navigation items.
+- No inaccessible controls.
+- No broken images.
+- No distorted product images.
+- No modals extending outside the viewport.
+- No text becoming unreadable.
+- No content hidden behind fixed navigation.
+- No unnecessary nested scrollbars.
+- No desktop-only assumptions in mobile layouts.
+
+Use responsive CSS, Grid, Flexbox, appropriate breakpoints, fluid sizing, and existing design tokens.
+
+Do not use arbitrary fixed widths when fluid or constrained responsive sizing is more appropriate.
+
+---
+
+# 4. PHASE THREE — CUSTOMER-FACING NAVIGATION AND ACCOUNT POPUP
+
+Inspect the complete website navigation system.
+
+## A. Navigation bar
+
+Verify:
+
+- Logo positioning.
+- Desktop navigation.
+- Mobile navigation.
+- Search functionality.
+- Search suggestions, if implemented.
+- Category menu.
+- Cart icon and cart count.
+- Account icon.
+- Wishlist icon, if present.
+- Sticky navigation behavior.
+- Header height and spacing.
+- Mobile menu opening and closing.
+- Navigation links and actual destinations.
+
+Every navigation element must work correctly on desktop, tablet, and mobile.
+
+Do not change existing route URLs.
+
+## B. Account popup
+
+When a customer clicks the account icon, the account popup/dropdown should open.
+
+Verify:
+
+- First click opens it.
+- Second click closes it.
+- Clicking outside closes it.
+- Escape key closes it.
+- Navigation does not accidentally reopen it.
+- It does not overflow the viewport.
+- It is correctly positioned near the account icon.
+- It does not become clipped by header overflow.
+- It is usable on small mobile screens.
+- Touch interaction works.
+- Sign-in and registration links navigate to the correct existing pages.
+
+If the popup already exists, audit and fix it rather than creating another account popup.
+
+---
+
+# 5. PHASE FOUR — AUTHENTICATION AND REGISTRATION RESPONSIVENESS
+
+Inspect all authentication-related pages and states.
+
+Include:
+
+- Login page.
+- Registration page.
+- Account creation form.
+- Forgot password.
+- Reset password.
+- OTP or verification screens, if implemented.
+- Google authentication.
+- Facebook authentication.
+- Existing validation and error states.
+
+Verify:
+
+1. All form fields fit on small mobile screens.
+2. Buttons remain visible and accessible.
+3. Labels and validation messages do not overlap.
+4. Password visibility controls work.
+5. Long error messages wrap correctly.
+6. Loading states display properly.
+7. Disabled states are visually clear.
+8. The authentication layout maintains its existing brand identity.
+9. The design remains balanced on tablet and desktop.
+10. Existing backend authentication flows continue to work.
+
+Do not replace real OAuth integrations with fake success messages.
+
+Do not modify callback URLs or authentication architecture unless a verified defect requires it.
+
+---
+
+# 6. PHASE FIVE — HOMEPAGE COMPLETE SECTION-BY-SECTION AUDIT
+
+Inspect the homepage from top to bottom.
+
+Verify the actual order, visibility, functionality, and responsive layout of every section.
+
+Check:
+
+- Announcement bar.
+- Main navigation.
+- Hero banner.
+- Hero slider.
+- Category section.
+- Featured products.
+- Latest products.
+- Best-selling products.
+- Promotional sections.
+- Product cards.
+- Product image galleries.
+- Product sliders.
+- Customer review section.
+- Footer.
+- All other existing dynamic sections.
+
+For every section:
+
+- Verify desktop layout.
+- Verify tablet layout.
+- Verify mobile layout.
+- Verify image loading.
+- Verify slider controls.
+- Verify touch/swipe behavior.
+- Verify responsive typography.
+- Verify correct spacing.
+- Verify dynamic content.
+- Verify links and buttons.
+
+## Homepage content must remain dynamic
+
+If homepage banners, products, categories, and reviews are managed through the admin panel, the frontend must display the actual database-backed content.
+
+Do not introduce hardcoded sample products or fake customer reviews.
+
+Do not break the existing admin-to-homepage data flow.
+
+---
+
+# 7. PHASE SIX — FOOTER VISUAL SECTION AND CUSTOMER REVIEWS
+
+This requirement is especially important.
+
+The intended homepage content arrangement is:
+
+1. Existing homepage product-related sections.
+2. A premium visual promotional image section immediately ABOVE the footer.
+3. Customer reviews/testimonials in the appropriate intended location.
+4. Footer.
+
+However, do not blindly move sections without inspecting the existing homepage structure.
+
+## A. Premium visual image section above the footer
+
+First inspect whether a suitable visual promotional section already exists.
+
+If it exists:
+
+- Verify its actual placement.
+- Verify its image quality.
+- Verify responsive behavior.
+- Verify that it does not create excessive whitespace.
+- Preserve it if it already meets the requirements.
+
+If it does not exist, create a premium visual section directly above the footer.
+
+Design requirements:
+
+- High-quality visual appearance.
+- Consistent with NOVARA COMMERCE's existing brand identity.
+- Attractive composition.
+- Appropriate typography.
+- Professional promotional presentation.
+- Responsive image behavior.
+- Balanced spacing.
+- Proper image aspect ratio.
+- No unnecessary visual clutter.
+
+Use a real image asset or an appropriately generated/uploaded promotional asset.
+
+If the project already supports admin-managed banners or promotional media, prefer integrating with that existing system rather than hardcoding an image.
+
+If the section needs to be dynamically managed, use the existing admin content-management architecture.
+
+Do not insert a broken placeholder image.
+
+## B. Customer review section
+
+Inspect the complete customer review system.
+
+Verify the actual data flow:
+
+Customer submits review → Backend validation → Database persistence → Admin moderation, if applicable → Approved review → Homepage display.
+
+Check:
+
+- Review submission.
+- Authentication requirements.
+- Product/order eligibility rules, if implemented.
+- Rating validation.
+- Review text validation.
+- Duplicate review prevention.
+- Admin moderation.
+- Approved/rejected states.
+- Homepage query.
+- Review rendering.
+- Responsive review cards.
+- Review slider and pagination, if applicable.
+
+Only approved and eligible reviews should appear publicly according to the existing business rules.
+
+Do not fabricate reviews.
+
+Do not expose private customer information.
+
+## C. Correct review placement
+
+The homepage review section must appear in the appropriate location based on the intended layout.
+
+It must not be inserted randomly between unrelated product sections.
+
+Do not duplicate review sections.
+
+Ensure the premium visual image section remains immediately above the footer, as requested.
+
+If the existing review placement is already correct, preserve it.
+
+---
+
+# 8. PHASE SEVEN — ADMIN PANEL COMPLETE RESPONSIVE AND FUNCTIONAL AUDIT
+
+This is another highest-priority area.
+
+Do not audit only the Admin Dashboard.
+
+Inspect EVERY existing admin module, page, modal, form, table, drawer, dropdown, image picker, confirmation dialog, and CRUD workflow.
+
+Examples include, where present:
+
+- Dashboard.
+- Products.
+- Product creation.
+- Product editing.
+- Categories.
+- Brands.
+- Product variants.
+- Product images.
+- Inventory.
+- Orders.
+- Order details.
+- COD collection.
+- Customers.
+- Reviews.
+- Banners.
+- Hero slides.
+- Navigation menus.
+- Advertisements.
+- Promotional sections.
+- Coupons.
+- Discounts.
+- Tax and VAT.
+- Shipping.
+- Payment settings.
+- General settings.
+- Blog posts.
+- Custom pages.
+- Notifications.
+- Audit trail.
+- Analytics.
+- Admin profile.
+- User and role management.
+
+Do not assume every listed module exists. Discover the actual project modules first.
+
+## A. Admin navigation and sidebar
+
+Verify:
+
+- Sidebar on desktop.
+- Sidebar on tablet.
+- Mobile drawer.
+- Expand/collapse behavior.
+- Active menu highlighting.
+- Nested menu items.
+- Scroll behavior.
+- Topbar alignment.
+- Profile menu.
+- Logout placement.
+- Responsive content width.
+
+No sidebar should cover the main content unintentionally.
+
+No menu item should become inaccessible on mobile.
+
+## B. Admin tables
+
+Check:
+
+- Horizontal overflow.
+- Responsive table behavior.
+- Pagination.
+- Search.
+- Filters.
+- Sorting.
+- Row actions.
+- Status badges.
+- Empty states.
+- Loading states.
+
+On small screens, use an appropriate existing responsive strategy such as controlled horizontal scrolling, stacked layouts, or card-based rows.
+
+Do not force all table columns into a tiny mobile viewport.
+
+## C. Product creation and editing
+
+Verify the complete real workflow:
+
+Create Product → Validate → Upload Images → Save → Database Persistence → Product Listing → Product Details → Homepage/Category Display.
+
+Check:
+
+- Product title.
+- Description.
+- Price.
+- Sale price.
+- SKU.
+- Stock.
+- Category.
+- Brand.
+- Variants.
+- Product specifications.
+- Image gallery.
+- Featured status.
+- Publish status.
+- Validation.
+- Error handling.
+- Loading states.
+
+All product creation and editing forms must be responsive.
+
+## D. Banner, Hero Slider, and Menu Management
+
+Verify the complete admin workflow for each existing module.
+
+For banners:
+
+- Create.
+- Edit.
+- Delete.
+- Upload image.
+- Preview image.
+- Configure link.
+- Configure status.
+- Save and persist.
+- Display correctly on homepage.
+
+For hero slides:
+
+- Create and edit.
+- Image upload.
+- Ordering.
+- Visibility.
+- Responsive image behavior.
+- Slider rendering.
+- Previous/next controls.
+- Mobile swipe.
+
+For navigation menus:
+
+- Create and edit menu items.
+- Set labels and destinations.
+- Configure hierarchy, if supported.
+- Save and persist.
+- Verify customer-facing navigation updates.
+
+Do not create duplicate admin modules if existing functionality can be fixed.
+
+## E. Admin modal and form responsiveness
+
+Every admin modal must be inspected.
+
+Check:
+
+- Modal width.
+- Maximum height.
+- Internal scrolling.
+- Header and footer positioning.
+- Close button.
+- Backdrop.
+- Keyboard behavior.
+- Mobile viewport fit.
+- Touch controls.
+- Long forms.
+- Image preview.
+- Validation messages.
+
+No modal should extend beyond the visible screen.
+
+Avoid nested scrollbars wherever possible.
+
+---
+
+# 9. PHASE EIGHT — ADVERTISEMENT POPUP SYSTEM (20-SECOND DELAY)
+
+This feature is explicitly required.
+
+First inspect whether the project already has an advertisement popup system.
+
+Inspect:
+
+- Advertisement model/schema.
+- Admin CRUD.
+- Image upload.
+- Title.
+- Description.
+- Link/action.
+- Active/inactive status.
+- Start/end scheduling, if implemented.
+- Display logic.
+- Popup component.
+- Existing delay mechanism.
+- Frequency control.
+- Dismissal behavior.
+
+## A. If the advertisement popup already exists
+
+Do not create another one.
+
+Verify and fix the existing implementation.
+
+## B. If it does not exist
+
+Implement a production-ready advertisement popup using the existing architecture.
+
+### Required display behavior
+
+- The popup should appear approximately 20 seconds after the website has opened.
+- It should not appear immediately.
+- It should have a clearly visible close button.
+- It should display a promotional image.
+- It should display a title.
+- It should display a description.
+- It may include an optional CTA button/link if supported by the existing business requirements.
+- It must look premium and consistent with the existing brand.
+- It must be responsive across mobile, tablet, laptop, and desktop.
+
+### Admin management
+
+Where the existing admin architecture permits, administrators should be able to:
+
+- Create an advertisement.
+- Upload its image.
+- Set its title.
+- Set its description.
+- Set its optional destination URL.
+- Activate/deactivate it.
+- Edit it.
+- Delete it.
+- Preview it.
+
+All changes must persist through the backend and database.
+
+Do not use hardcoded advertisement content as a substitute for admin-managed data.
+
+### Popup display rules
+
+Implement sensible behavior:
+
+1. Do not display an inactive advertisement.
+2. Do not display an expired advertisement if scheduling exists.
+3. Do not display a broken image.
+4. Display only eligible active content.
+5. Avoid opening multiple popups simultaneously.
+6. Avoid showing the popup on every component re-render.
+7. Prevent repeated popups during the same page session after dismissal.
+8. Use the project's existing persistence and consent conventions when implementing frequency controls.
+9. Avoid unnecessarily interrupting checkout, payment, authentication, or other critical workflows.
+10. Handle route changes and component unmounting safely.
+11. Respect accessibility and reduced-motion preferences.
+
+The 20-second delay must be implemented using safe lifecycle management.
+
+Clean up timers on unmount.
+
+Do not create memory leaks or duplicate timers.
+
+### Responsive popup design
+
+On desktop:
+
+- Balanced centered modal.
+- Attractive image/text composition.
+- Clear close button.
+- Professional spacing.
+
+On mobile:
+
+- Fit within viewport.
+- No horizontal overflow.
+- Proper image scaling.
+- Readable title and description.
+- Accessible close button.
+- Comfortable touch targets.
+- No content hidden behind the viewport edges.
+
+Do not make the popup unnecessarily large or obstructive.
+
+---
+
+# 10. PHASE NINE — SCROLLBAR AND SCROLL BEHAVIOR AUDIT
+
+Audit scrolling across the entire project.
+
+Inspect:
+
+- Main website.
+- Header/navigation.
+- Mobile menu.
+- Product sliders.
+- Category sliders.
+- Product galleries.
+- Admin sidebar.
+- Admin tables.
+- Admin modals.
+- Dropdowns.
+- Popovers.
+- Footer.
+- Authentication layouts.
+
+Requirements:
+
+- Remove unnecessary nested scrollbars.
+- Prevent accidental horizontal page scrolling.
+- Avoid scroll containers with incorrect heights.
+- Preserve necessary scrolling in tables, menus, and long forms.
+- Keep scrollbars visually subtle and consistent with the existing theme.
+- Ensure scrollbars remain usable where required.
+- Avoid globally hiding scrollbars if doing so harms usability.
+- Preserve keyboard and touch scrolling.
+- Prevent fixed headers and footers from blocking content.
+
+Do not break existing scroll restoration, sticky navigation, or product page behavior.
+
+---
+
+# 11. PHASE TEN — COMPLETE IMAGE AND MEDIA AUDIT
+
+Inspect all active images and media across the application.
+
+Verify:
+
+- Homepage banners.
+- Hero slides.
+- Category images.
+- Product thumbnails.
+- Product galleries.
+- Review avatars, if present.
+- Advertisement images.
+- Footer promotional image.
+- Admin image previews.
+- Authentication visuals.
+
+Check:
+
+- Correct image source.
+- Loading behavior.
+- Fallback handling.
+- Aspect ratio.
+- Object-fit behavior.
+- Responsive sizing.
+- Image upload validation.
+- Cloudinary integration, if used.
+- Broken image URLs.
+- Unnecessarily large images.
+- Lazy loading where appropriate.
+- Alt text.
+
+Do not replace existing images merely because another image might look different.
+
+Do not delete assets without checking their actual usage.
+
+Preserve all active assets.
+
+---
+
+# 12. PHASE ELEVEN — ACCESSIBILITY AND INTERACTION QUALITY
+
+Inspect all interactive elements.
+
+Verify:
+
+- Buttons have clear accessible names.
+- Inputs have associated labels.
+- Keyboard navigation works.
+- Focus indicators are visible.
+- Modals manage focus appropriately.
+- Escape closes dismissible overlays.
+- Dropdowns support appropriate keyboard interaction.
+- Touch targets are sufficiently large.
+- Color contrast is readable.
+- Images have meaningful alt text where appropriate.
+- Reduced-motion preferences are respected.
+
+Do not add unnecessary animations.
+
+Animations should be smooth, lightweight, and purposeful.
+
+Avoid layout shifts caused by animation or late-loading content.
+
+---
+
+# 13. PHASE TWELVE — BACKEND, DATABASE AND BUSINESS LOGIC REGRESSION TESTING
+
+Responsive changes must never break existing functionality.
+
+Verify actual backend behavior for:
+
+- Authentication.
+- Registration.
+- User profile.
+- Product CRUD.
+- Category CRUD.
+- Banner CRUD.
+- Slider CRUD.
+- Advertisement CRUD.
+- Review submission and moderation.
+- Homepage data retrieval.
+- Image uploads.
+- Cart.
+- Checkout.
+- Orders.
+- COD collection.
+- Payments.
+- Refunds.
+- Inventory.
+- Admin authorization.
+
+For every feature, verify the complete request lifecycle:
+
+Frontend action → API request → Authentication/authorization → Validation → Database operation → Response → Frontend state update.
+
+Do not claim a feature works merely because its button responds.
+
+Do not replace backend requests with local state changes.
+
+Do not bypass validation.
+
+Do not weaken authorization or security checks.
+
+Do not create fake successful payment, upload, email, or authentication responses.
+
+Use the existing test database or isolated test environment.
+
+Never run destructive tests against real customer or production data.
+
+---
+
+# 14. PHASE THIRTEEN — AUTOMATED RESPONSIVE AND FUNCTIONAL TESTING
+
+Use Playwright or the existing browser automation setup if available.
+
+Test major customer-facing routes and admin routes.
+
+At minimum, verify:
+
+### Customer-facing tests
+
+- Homepage.
+- Product listing.
+- Product details.
+- Category pages.
+- Cart.
+- Checkout.
+- Login.
+- Registration.
+- Account popup.
+- Customer reviews.
+- Footer.
+- Advertisement popup.
+
+### Admin tests
+
+- Admin login.
+- Dashboard.
+- Product list.
+- Product creation.
+- Product editing.
+- Category management.
+- Banner management.
+- Hero slider management.
+- Navigation menu management.
+- Review management.
+- Advertisement management.
+- Order management.
+- COD collection.
+- Admin settings.
+
+For each critical route:
+
+1. Load the page.
+2. Check for uncaught JavaScript errors.
+3. Check network failures.
+4. Check horizontal overflow.
+5. Check visible and usable controls.
+6. Test relevant interactions.
+7. Verify modal behavior.
+8. Verify navigation.
+9. Verify data persistence where applicable.
+10. Test multiple viewport sizes.
+
+For dynamic content, use controlled test data.
+
+Do not confuse unavailable external credentials with code defects.
+
+Clearly separate:
+
+- Automated verification passed.
+- Browser verification passed.
+- Backend integration verified.
+- External live verification pending.
+- Blocked by missing credentials.
+
+---
+
+# 15. PHASE FOURTEEN — PERFORMANCE AND PRODUCTION QUALITY
+
+Inspect:
+
+- Unnecessary re-renders.
+- Large images.
+- Unoptimized media.
+- Layout shifts.
+- Excessive DOM complexity.
+- Duplicate network requests.
+- Unnecessary API calls.
+- Timer cleanup.
+- Event listener cleanup.
+- Memory leaks.
+- Console errors.
+- Broken React keys.
+- Accessibility regressions.
+- Production build errors.
+
+Optimize only when an actual issue is identified.
+
+Do not introduce a new dependency unless necessary.
+
+Do not sacrifice existing functionality for superficial performance improvements.
+
+---
+
+# 16. PHASE FIFTEEN — IMPLEMENTATION PRIORITY
+
+Follow this exact priority order.
+
+**P0 — Critical Production Integrity**
+- Existing backend functionality.
+- Authentication and authorization.
+- Payment and order workflows.
+- COD financial integrity.
+- Refund consistency.
+- Inventory integrity.
+- Database persistence.
+- Security regression prevention.
+
+**P1 — Critical User Experience**
+- Navigation.
+- Account popup.
+- Login and registration.
+- Homepage.
+- Product pages.
+- Cart and checkout.
+- Admin navigation.
+- Product/banner/slider CRUD.
+- Review functionality.
+- Advertisement popup.
+
+**P2 — Full Responsive Coverage**
+- Every customer page.
+- Every admin page.
+- Every modal and dropdown.
+- Every table and form.
+- All images and sliders.
+- All tested viewport sizes.
+
+**P3 — Visual Polish and Performance**
+- Scrollbars.
+- Spacing.
+- Typography.
+- Image optimization.
+- Animations.
+- Accessibility.
+- Minor layout improvements.
+
+Do not spend time polishing minor visual details while critical business logic is broken.
+
+---
+
+# 17. STRICT IMPLEMENTATION RULES
+
+When implementing fixes:
+
+1. Change the smallest possible number of files.
+2. Reuse existing components.
+3. Reuse existing styles and design tokens.
+4. Reuse existing API routes.
+5. Reuse existing database models.
+6. Preserve existing URL structures.
+7. Preserve existing authentication and payment integrations.
+8. Maintain TypeScript type safety.
+9. Maintain backend validation.
+10. Maintain admin authorization.
+11. Add regression tests for every meaningful fix.
+12. Keep unrelated changes out of the patch.
+
+If a database schema change is genuinely necessary:
+
+- Explain the reason.
+- Preserve backward compatibility where possible.
+- Provide migration or compatibility handling.
+- Avoid breaking existing records.
+
+If a feature cannot be verified because credentials or external infrastructure are unavailable, do not invent a successful result.
+
+---
+
+# 18. FINAL ACCEPTANCE CRITERIA
+
+The project should not be declared fully production-ready until all applicable criteria are satisfied.
+
+### Application integrity
+- Production build succeeds.
+- Backend starts correctly.
+- Existing tests pass.
+- TypeScript checks pass.
+- No new critical lint errors.
+- No broken routes.
+- No unexpected API failures.
+
+### Responsive quality
+- All tested customer pages are responsive.
+- All tested admin pages are responsive.
+- Navigation works at every tested size.
+- Account popup works at every tested size.
+- Authentication forms work at every tested size.
+- Modals fit within the viewport.
+- Product/banner/slider interfaces work on mobile.
+- No unintended horizontal overflow.
+- No broken content or inaccessible controls.
+
+### Homepage
+- Correct section order.
+- Dynamic product content works.
+- Approved reviews display correctly.
+- Premium visual image section is directly above the footer.
+- Advertisement popup appears after approximately 20 seconds when eligible.
+- Popup close behavior works.
+- Popup is responsive.
+- Existing product and category sections remain intact.
+
+### Admin
+- Existing CRUD operations work.
+- Product creation and editing work.
+- Banner management works.
+- Hero slider management works.
+- Navigation management works.
+- Review moderation works.
+- Advertisement management works, if implemented.
+- Changes persist in the database.
+- Customer-facing content updates correctly.
+
+### Business logic
+- No payment regressions.
+- No inventory regressions.
+- No refund regressions.
+- No authentication regressions.
+- No authorization regressions.
+
+---
+
+# 19. REQUIRED FINAL ENGINEERING REPORT
+
+After completing the work, provide a detailed report with these sections.
+
+## A. Executive Summary
+Overall project condition and final readiness.
+
+## B. Audit Coverage
+Which folders, files, modules, pages, and components were inspected.
+
+## C. Responsive Audit Results
+Provide a table containing:
+
+- Page/module.
+- Desktop result.
+- Tablet result.
+- Mobile result.
+- Issues found.
+- Fixes implemented.
+- Final verification status.
+
+## D. Functional Audit Results
+Report actual behavior of:
+
+- Navigation.
+- Account popup.
+- Authentication.
+- Homepage.
+- Product management.
+- Banner management.
+- Hero slider.
+- Navigation management.
+- Reviews.
+- Advertisement popup.
+- Admin panel.
+- Backend and database workflows.
+
+## E. Advertisement Popup
+Report:
+
+- Whether it existed before.
+- Whether it needed implementation or correction.
+- 20-second timing verification.
+- Admin management verification.
+- Close behavior.
+- Session/frequency behavior.
+- Mobile and desktop verification.
+
+## F. Homepage Layout
+Report:
+
+- Premium visual section placement.
+- Review section placement.
+- Footer placement.
+- Product-related sections.
+- Actual data sources.
+
+## G. Files Modified
+List every modified, created, and deleted file with a short explanation.
+
+## H. Test Results
+Report exact commands and actual results.
+
+Include viewport sizes tested, Playwright results, browser errors, API errors, and build results.
+
+## I. Remaining Issues
+List every unresolved issue and explain whether it is caused by:
+
+- Source code.
+- Missing environment variables.
+- External service configuration.
+- Infrastructure.
+- Unavailable test data.
+
+## J. Final Readiness Classification
+
+Use exactly one of these classifications:
+
+1. **PRODUCTION READY** — All applicable critical code, functional, responsive, security, integration, and deployment checks are verified.
+2. **READY FOR STAGING** — Code-level and local verification is successful, but live infrastructure or external integration verification remains.
+3. **NOT PRODUCTION READY** — Critical defects or unverified requirements still prevent safe deployment.
+
+Never declare Production Ready simply because the build succeeds or automated tests pass.
+
+---
+
+# 20. FINAL COMMAND
+
+Start by inspecting and understanding the entire existing NOVARA COMMERCE repository.
+
+Do not immediately modify code.
+
+First identify what already exists, what works, what is broken, what is incomplete, and what is genuinely missing.
+
+Then produce a prioritized root cause analysis.
+
+After that, implement the minimum necessary production-quality fixes.
+
+Finally, run comprehensive functional, responsive, backend, regression, and production-build verification.
+
+**The ultimate objective is to deliver the existing NOVARA COMMERCE application with its original architecture, design identity, routes, and business logic preserved, while ensuring that all customer-facing and admin-facing features work correctly and provide a premium, consistent, fully responsive experience across mobile, tablet, laptop, and desktop devices.**
+
+Do not claim success without evidence.
+
+Do not skip modules.
+
+Do not stop after fixing the homepage.
+
+Do not stop after making the mobile navigation responsive.
+
+Do not stop after the build passes.
+
+The entire application must be audited from A to Z.
